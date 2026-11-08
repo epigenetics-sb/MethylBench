@@ -59,7 +59,9 @@ MethylBench/
 │           └── helpers.R                        # shared functions, colours, plotting helpers
 │
 ├── data/
-│   └── imprinted_gDMRs_hg38.bed                 # 67 imprinted germline DMRs (hg38), input for script 17
+│   ├── imprinted_gDMRs_hg38.bed                 # 67 imprinted germline DMRs (hg38), input for script 17
+│   ├── samplesheet.csv                          # sample sheet of the study (SAMPLESHEET / --samplesheet)
+│   └── calls_template.csv                       # template for the calls sheet (CALLS_SHEET / --calls_sheet); replace the paths
 │
 └── envs/
     ├── methylbench.yml                          # main environment (portable, pinned versions): scripts 05–18
@@ -247,8 +249,8 @@ conda activate methylbench
 export DATA=/path/to/matrices        # the five .csv files described above (written by 07b)
 export STATS=/path/to/stats          # cpg_stats_methylbench.tab (written by 07), qc_stats_methylbench.tab
 export OUT=/path/to/results
-export CALLS_SHEET=calls.csv         # per-platform calls (columns Sample, Method, File)
-export SAMPLESHEET=samplesheet.csv   # columns Sample, Sampleset
+export CALLS_SHEET=calls.csv         # per-platform calls (columns Sample, Method, File); template: data/calls_template.csv
+export SAMPLESHEET=data/samplesheet.csv   # columns Sample, Sampleset
 export EPIC_TSV=EPIC_blood_fibro.csv,EPIC_GIAB.csv
 
 bash scripts/bash/run_methylbench.sh
