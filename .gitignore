@@ -1,3 +1,17 @@
-*.bam\n*.fastq\n*.fastq.gz\n*.idat\ndata/\nresults/
-scripts/R/.Rhistory
-scripts/python/__pycache__/
+# Raw and intermediate data (not part of the repository)
+*.bam
+*.bai
+*.fastq
+*.fastq.gz
+*.idat
+results/
+
+# R and Python session files
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
