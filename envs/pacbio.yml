@@ -2,7 +2,7 @@
 # MethylBench - PacBio Environment
 # =============================================================================
 # NOTE: pb-cpg-tools is Linux x86_64 only – not available for macOS
-# Install standalone: conda env create -f envs/pacbio.yaml -n methylbench-pacbio
+# Install standalone: conda env create -f envs/pacbio.yml -n methylbench-pacbio
 
 name: methylbench-pacbio
 
@@ -13,8 +13,8 @@ channels:
 
 dependencies:
   - python=3.11
-  - pb-cpg-tools=2.3.2      
-  - pbmm2>=1.13           
+  - pb-cpg-tools=2.3.2
+  - pbmm2>=1.13
   - samtools>=1.19
   - htslib>=1.19
   - numpy>=1.26

@@ -357,7 +357,7 @@ C12 <- c(
 # Platform pairs: one canonical label per pair (fixed platform order, independent
 # of the order in which methods are passed) and one fixed colour per pair, so
 # that every comparison has the same label and colour in all correlation plots
-# (Figure 4, Suppl. Figures 2 and 3).
+# (Figure 3, Suppl. Figures 2 and 3).
 PAIR_METHOD_ORDER <- c("ONT", "PacBio", "RRBS", "TWIST", "WGEC", "EPIC")
 
 pairLabel <- function(m1, m2) {

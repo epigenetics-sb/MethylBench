@@ -4,7 +4,7 @@
 # =============================================================================
 # Pairwise Pearson correlations of CpG methylation between platforms at
 # increasing coverage thresholds, overall and per methylation stratum.
-# Figure 4; Suppl. Figures 2 and 3; Suppl. Table S5.
+# Figure 3; Suppl. Figures 2 and 3; Suppl. Table S5.
 # Platform pairs have one fixed label and colour across all plots
 # (PAIR_COLORS / scale_color_pairs() in utils/helpers.R). All figures are PNG.
 #
@@ -114,7 +114,7 @@ corr_highcov_fibro <- computeCorrAcrossCoverages(
   methods   = METHODS_NO_PACBIO,
   coverages = COVERAGES
 )
-# Representative samples (Figure 4A): highest coverage per sample set; for GIAB,
+# Representative samples (Figure 3A): highest coverage per sample set; for GIAB,
 # GIAB1 (PacBio 92x vs. 38x for GIAB2).
 corr_highcov_giab <- computeCorrAcrossCoverages(
   data      = giab,
@@ -156,7 +156,7 @@ plot_corr <- function(df, ncols, title) {
     theme_corr()
 }
 
-# ---- Figure 4A / Suppl. Figure 2: correlation vs. coverage threshold --------
+# ---- Figure 3A / Suppl. Figure 2: correlation vs. coverage threshold --------
 
 p_blood <- plot_corr(
   corr_blood, ncols = 5,
@@ -185,7 +185,7 @@ ggsave(p_giab,
   height = 12, width = 14, dpi = 300
 )
 
-# ---- Figure 4A: representative high-coverage samples (Blood3, Fibro4, GIAB1) ---
+# ---- Figure 3A: representative high-coverage samples (Blood3, Fibro4, GIAB1) ---
 
 p_highcov <- plot_corr(
   corr_highcov, ncols = 3,
@@ -196,7 +196,7 @@ ggsave(p_highcov,
   height = 12, width = 14, dpi = 300
 )
 
-# ---- Figure 4B: ONT, PacBio and TWIST up to 40x (GIAB) ----------------------
+# ---- Figure 3B: ONT, PacBio and TWIST up to 40x (GIAB) ----------------------
 
 p_ont_twist <- ggplot(
   corr_ont_pacbio_twist,
@@ -237,7 +237,7 @@ STRATUM_LABELS <- c(
 
 # Strata are assigned from the mean beta of the two compared platforms, so that
 # no single platform's measurement error determines stratum membership. The
-# "All" stratum reproduces the correlations of Figure 4.
+# "All" stratum reproduces the correlations of Figure 3.
 computeStratifiedCorr <- function(data, samples, methods, coverages,
                                   lower = STRATUM_LOWER, upper = STRATUM_UPPER) {
   stopifnot(is.data.table(data))
@@ -298,7 +298,7 @@ fwrite(strat_all, file.path(opt$outdir, "Correlation_by_methylation_stratum.tsv"
 
 # ---- Suppl. Table S5 (10x) --------------------------------------------------
 strat_10x <- as.data.table(strat_all)[Coverage == 10]
-table_s7 <- strat_10x[, .(
+table_s5 <- strat_10x[, .(
   n_samples        = .N,
   median_n_CpGs    = as.numeric(median(n_CpGs)),
   mean_frac_pct    = round(100 * mean(frac_CpGs), 1),
@@ -308,21 +308,21 @@ table_s7 <- strat_10x[, .(
   Spearman_mean    = round(mean(Spearman, na.rm = TRUE), 3),
   MAD_mean         = round(mean(MAD,      na.rm = TRUE), 3)
 ), by = .(Tissue, Comparison, Stratum)][order(Tissue, Stratum, Comparison)]
-fwrite(table_s7, file.path(opt$outdir, "Table_S7_intermediate_correlation.tsv"), sep = "\t")
+fwrite(table_s5, file.path(opt$outdir, "TableS5_intermediate_correlation.tsv"), sep = "\t")
 
-# Consistency check: "All" stratum vs. Figure 4 correlations.
+# Consistency check: "All" stratum vs. Figure 3 correlations.
 chk <- merge(
   as.data.table(strat_blood)[Stratum == "All", .(Sample, Coverage, Comparison, Pearson)],
   as.data.table(corr_blood)[, .(Sample = sub("^_", "", Sample), Coverage, Comparison, Correlation)],
   by = c("Sample", "Coverage", "Comparison")
 )
 if (nrow(chk) > 0) {
-  cat(sprintf("  Check vs. Figure 4 (Blood): max |r_All - r_Fig4| = %.2e (n = %d)\n",
+  cat(sprintf("  Check vs. Figure 3 (Blood): max |r_All - r_Fig3| = %.2e (n = %d)\n",
               max(abs(chk$Pearson - chk$Correlation), na.rm = TRUE), nrow(chk)))
 }
 
 cat("  Intermediate stratum at 10x (mean Pearson / Spearman / MAD per tissue):\n")
-print(table_s7[Stratum == "Intermediate",
+print(table_s5[Stratum == "Intermediate",
                .(Pearson = round(mean(Pearson_mean), 3),
                  Pearson_range = sprintf("%.3f-%.3f", min(Pearson_min), max(Pearson_max)),
                  Spearman = round(mean(Spearman_mean), 3),

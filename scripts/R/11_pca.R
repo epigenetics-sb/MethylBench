@@ -4,8 +4,8 @@
 # =============================================================================
 # PCA per tissue with sample-platform profiles as observations and CpGs as
 # variables (centered, not scaled); sample scores are plotted.
-# Figure 6 (A/B: with EPIC; C/D: sequencing, >= 10x; E/F: sequencing on the
-# EPIC CpG set) and Suppl. Figure 6 (GIAB, unfiltered and >= 10x).
+# Figure 4 (A/B: with EPIC; C/D: sequencing, >= 10x; E/F: sequencing on the
+# EPIC CpG set) and Suppl. Figure 7 (GIAB, unfiltered and >= 10x).
 #
 # Usage:
 #   Rscript scripts/R/11_pca.R --all_path ALL.csv \
@@ -155,7 +155,7 @@ cat(sprintf("  Blood : %d CpGs x %d columns\n", nrow(blood), ncol(blood)))
 cat(sprintf("  Fibro : %d CpGs x %d columns\n", nrow(fibro), ncol(fibro)))
 cat(sprintf("  GIAB  : %d CpGs x %d columns\n", nrow(giab),  ncol(giab)))
 
-# ---- 2. Figure 6A/B: EPIC + sequencing, CpGs complete in all profiles -------
+# ---- 2. Figure 4A/B: EPIC + sequencing, CpGs complete in all profiles -------
 
 cat("[2/4] Running PCAs on ALL matrix (with EPIC)...\n")
 
@@ -183,7 +183,7 @@ fb_epic      <- fb_epic[complete.cases(fb_epic)]
 res <- runPCA(fb_epic, label = "Fibro with EPIC")
 plot_pca(res$pca_mat, res$var_expl, "PCA_Fibro_EPIC.png")
 
-# ---- Figure 6E/F: sequencing only, same CpG set as 6A/B ---------------------
+# ---- Figure 4E/F: sequencing only, same CpG set as 4A/B ---------------------
 
 cat("[2/4] Running PCAs on ALL matrix (sequencing methods on EPIC sites)...\n")
 
@@ -207,7 +207,7 @@ fb_seq       <- fb_seq[complete.cases(fb_seq)]
 res <- runPCA(fb_seq, label = "Fibro without EPIC (on EPIC sites)")
 plot_pca(res$pca_mat, res$var_expl, "PCA_Fibro_noEPIC_onEPICsites.png")
 
-# ---- 3. Figure 6C/D: sequencing only, >= 10x in every profile ---------------
+# ---- 3. Figure 4C/D: sequencing only, >= 10x in every profile ---------------
 
 cat("[3/4] Running PCAs on without-EPIC matrices (10x filter, all CpGs)...\n")
 
@@ -235,9 +235,9 @@ fb_10x       <- fb_10x[complete.cases(fb_10x)]
 res <- runPCA(fb_10x, label = "Fibro without EPIC (10x, all CpGs)")
 plot_pca(res$pca_mat, res$var_expl, "PCA_Fibro_noEPIC.png")
 
-# ---- 4. Suppl. Figure 6: GIAB, unfiltered and >= 10x ------------------------
+# ---- 4. Suppl. Figure 7: GIAB, unfiltered and >= 10x ------------------------
 
-cat("[4/4] Running GIAB PCA (Supplementary Figure 6, five sequencing methods incl. PacBio)...\n")
+cat("[4/4] Running GIAB PCA (Supplementary Figure 7, five sequencing methods incl. PacBio)...\n")
 
 giab_meth_cols <- meth_cols(SEQ_METHODS_GIAB, GIAB_IDS)
 giab_meth_cols <- intersect(giab_meth_cols, colnames(giab))

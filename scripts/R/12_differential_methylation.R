@@ -7,7 +7,7 @@
 # per platform and its pairwise concordance, per-CpG coverage and within-group
 # variance. Differential methylation testing is done in 13_DMR_DSS_analysis.R
 # (DSS for sequencing data, limma on M-values for EPIC).
-# Figure 7; Suppl. Figure 7.
+# Figure 5; Suppl. Figure 8.
 #
 # Usage:
 #   Rscript scripts/R/12_differential_methylation.R --all_path ALL.csv \
@@ -194,7 +194,7 @@ cat(sprintf("  Delta-beta table: %d rows\n", nrow(all_results)))
 
 cat("[4/6] Generating figures...\n")
 
-# ---- Delta-beta density (Suppl. Figure 7B) ----------------------------------
+# ---- Delta-beta density (Suppl. Figure 8B) ----------------------------------
 
 p_db <- ggplot(all_results, aes(x = delta_beta, color = Method)) +
   geom_density(alpha = 0.4, linewidth = 1.5) +
@@ -214,7 +214,7 @@ ggsave(p_db,
   height = 12, width = 14, dpi = 300
 )
 
-# ---- Heatmaps of the most variable CpGs (Suppl. Figure 7C-E) ----------------
+# ---- Heatmaps of the most variable CpGs (Suppl. Figure 8C-E) ----------------
 cat("\n[Diagnostics] CpGs per method on the common set:\n")
 print(table(all_results$Method))
 
@@ -333,7 +333,7 @@ make_heatmap(500,  "Heatmap_top500.png")
 make_heatmap(1000, "Heatmap_top1000.png")
 make_heatmap(5000, "Heatmap_top5000.png")
 
-# ---- Pairwise delta-beta concordance (Figure 7A, 7B) ------------------------
+# ---- Pairwise delta-beta concordance (Figure 5A, 5B) ------------------------
 
 PLAT_ORDER <- c("EPIC", "TWIST", "WGEC", "RRBS", "ONT")
 db_wide    <- mat_wide_all[, intersect(PLAT_ORDER, colnames(mat_wide_all)), drop = FALSE]
@@ -359,7 +359,7 @@ cat(sprintf("  Pearson r, all pairs: %.2f-%.2f; EPIC-sequencing: %.2f-%.2f; sequ
   min(cor_tab[Comparison == "sequencing-sequencing", pearson_r]),
   max(cor_tab[Comparison == "sequencing-sequencing", pearson_r])))
 
-# Figure 7A: lower-triangle correlation matrix.
+# Figure 5A: lower-triangle correlation matrix.
 cor_plot <- rbind(
   cor_tab[, .(x = Platform1, y = Platform2, r = pearson_r)],
   data.table(x = colnames(db_wide), y = colnames(db_wide), r = NA_real_)
@@ -387,7 +387,7 @@ p_cor <- ggplot(cor_plot, aes(x = x, y = y)) +
 ggsave(p_cor, filename = file.path(opt$outdir, "DeltaBeta_correlation_matrix.png"),
        height = 12, width = 12, dpi = 300)
 
-# Pairwise hexbin scatter in the style of Figure 8A.
+# Pairwise hexbin scatter in the style of Figure 6A.
 delta_hex <- function(m1, m2, text_size = 12) {
   ok <- complete.cases(db_wide[, c(m1, m2)])
   d  <- data.frame(x = db_wide[ok, m1], y = db_wide[ok, m2])
@@ -404,7 +404,7 @@ delta_hex <- function(m1, m2, text_size = 12) {
     theme(text = element_text(size = text_size), axis.text = element_text(size = text_size))
 }
 
-# Figure 7B: EPIC vs. TWIST, without significance colouring.
+# Figure 5B: EPIC vs. TWIST, without significance colouring.
 p_scatter <- delta_hex("EPIC", "TWIST", text_size = 26) +
   labs(title = expression(Delta*beta ~ "concordance between EPIC and TWIST (Blood vs. Fibro)"))
 ggsave(p_scatter,
@@ -412,7 +412,7 @@ ggsave(p_scatter,
   height = 12, width = 14, dpi = 300
 )
 
-# ---- Suppl. Figure 7A: pairwise delta-beta concordance, all ten pairs --------
+# ---- Suppl. Figure 8A: pairwise delta-beta concordance, all ten pairs --------
 # One facet_wrap, so all panels share one fill scale.
 db_long <- dcast(as.data.table(all_results), CpG ~ Method, value.var = "delta_beta")
 plats   <- intersect(PLAT_ORDER, names(db_long))
@@ -443,7 +443,7 @@ p_pairs <- ggplot(pair_df, aes(x, y)) +
 ggsave(p_pairs, filename = file.path(opt$outdir, "SuppFig7A_delta_beta_pairwise.png"),
        width = 20, height = 9, dpi = 300, bg = "white")
 
-# ---- Within-group variance per method (Figure 7D) ---------------------------
+# ---- Within-group variance per method (Figure 5D) ---------------------------
 
 cat("[5/6] Computing variance and coverage...\n")
 
@@ -498,7 +498,7 @@ ggsave(p_var,
   height = 12, width = 14, dpi = 300
 )
 
-# ---- Per-CpG coverage on the common CpG set (Figure 7C) ---------------------
+# ---- Per-CpG coverage on the common CpG set (Figure 5C) ---------------------
 
 merged_cov <- merge(all, blood, by = c("chr", "start"))
 merged_cov <- merge(merged_cov, fibro, by = c("chr", "start"))

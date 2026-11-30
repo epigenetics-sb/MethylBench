@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # =============================================================================
-# MethylBench - detection of imprinted germline DMRs (Reviewer 2, MC 9)
+# MethylBench - detection of imprinted germline DMRs
 # =============================================================================
 # Uses known imprinted germline DMRs (gDMRs) as an internal reference for
 # allele-specific methylation: in somatic tissue, one parental allele is
@@ -153,7 +153,7 @@ make_figure <- function(summary_tab, per_gdmr, cpg_level) {
 if (isTRUE(opt$plot_only)) {
   calls <- fread(file.path(opt$datadir, "gDMR_calls_long.tsv.gz"))
   calls[, passes := fifelse(Platform == "EPIC", !is.na(beta), !is.na(cov) & cov >= opt$min_cov)]
-  make_figure(summary_tab = fread(file.path(opt$datadir, "TableS12A_gDMR_detection.tsv")),
+  make_figure(summary_tab = fread(file.path(opt$datadir, "TableS6A_gDMR_detection.tsv")),
               per_gdmr    = fread(file.path(opt$datadir, "gDMR_per_sample_platform.tsv")),
               cpg_level   = calls[passes == TRUE])
   cat("Figure redrawn from ", normalizePath(opt$datadir), "\n", sep = "")
@@ -270,7 +270,7 @@ cpg_tab <- cpg_level[, .(
 ), by = .(Platform, Tissue)]
 summary_tab <- merge(summary_tab, cpg_tab, by = c("Platform", "Tissue"), all.x = TRUE)
 setorder(summary_tab, Tissue, Platform)
-fwrite(summary_tab, file.path(opt$datadir, "TableS12A_gDMR_detection.tsv"), sep = "\t")
+fwrite(summary_tab, file.path(opt$datadir, "TableS6A_gDMR_detection.tsv"), sep = "\t")
 print(summary_tab)
 
 # ---- 4. Cross-platform concordance of gDMR methylation -----------------------------
@@ -288,7 +288,7 @@ conc <- rbindlist(lapply(combn(plats, 2, simplify = FALSE), function(p) {
                                 pearson_r = mean(pearson_r, na.rm = TRUE),
                                 MAD = mean(MAD)), by = Tissue]
 }))
-fwrite(conc, file.path(opt$datadir, "TableS12B_gDMR_concordance.tsv"), sep = "\t")
+fwrite(conc, file.path(opt$datadir, "TableS6B_gDMR_concordance.tsv"), sep = "\t")
 print(conc)
 
 # Blood vs. fibroblast difference per gDMR (same individual, same platform).
@@ -323,11 +323,11 @@ summ_delta <- function(d) d[, .(n_pairs = .N, mean_delta = mean(delta),
 tis_tab <- merge(summ_delta(tis),
                  summ_delta(tis[!gdmr %in% consistent_gdmrs]),
                  by = "Platform", suffixes = c("_all", "_without_consistent"))
-fwrite(tis_tab, file.path(opt$datadir, "TableS12C_gDMR_blood_vs_fibro.tsv"), sep = "\t")
+fwrite(tis_tab, file.path(opt$datadir, "TableS6C_gDMR_blood_vs_fibro.tsv"), sep = "\t")
 print(tis_tab)
 
 # Table S6D: consistent gDMRs, mean delta per platform.
-fwrite(cons, file.path(opt$datadir, "TableS12D_gDMR_consistent_differences.tsv"), sep = "\t")
+fwrite(cons, file.path(opt$datadir, "TableS6D_gDMR_consistent_differences.tsv"), sep = "\t")
 print(cons)
 
 # EPIC versus TWIST: fraction of gDMRs at which the blood-fibroblast difference
@@ -372,7 +372,7 @@ if (!is.null(opt$dss_dir)) {
                  pct_DMC_genomewide = 100 * mean(sig))
     }))
   }))
-  fwrite(dmc_tab, file.path(opt$datadir, "TableS12E_DMCs_in_gDMRs.tsv"), sep = "\t")
+  fwrite(dmc_tab, file.path(opt$datadir, "TableS6E_DMCs_in_gDMRs.tsv"), sep = "\t")
   print(dmc_tab)
 }
 

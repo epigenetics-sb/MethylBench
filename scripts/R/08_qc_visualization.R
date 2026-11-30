@@ -5,7 +5,7 @@
 # QC metrics per sample and platform (coverage, mean methylation, overlapping
 # CpGs, read length, unique reads) and, with --all_path, per-CpG coverage
 # uniformity (coverage normalized to the sample mean; density, ECDF and CV).
-# Figure 3; Suppl. Figure 1 and Suppl. Table S4.
+# Figure 2; Suppl. Figure 1 and Suppl. Table S4.
 #
 # Usage:
 #   Rscript scripts/R/08_qc_visualization.R --cpg_stats cpg_stats_methylbench.tab \
@@ -75,8 +75,8 @@ stats[, Sampleset_numbers := factor(Sampleset_numbers, levels = SAMPLESET_ORDER)
 cat("[1/10] Plotting Overlapping CpGs...\n")
 
 # Select the threshold columns by name (Cov_0, Cov_5, ..., Cov_40, as written
-# by script 07) and order them numerically; positional selection with
-# alphabetical ordering mislabelled the thresholds.
+# by script 07) and order them numerically; alphabetical order would place
+# Cov_10 before Cov_5.
 cov_cols <- grep("^Cov_[0-9]+$", names(cpg.stats), value = TRUE)
 cov_thr  <- as.integer(sub("^Cov_", "", cov_cols))
 cov_cols <- cov_cols[order(cov_thr)]

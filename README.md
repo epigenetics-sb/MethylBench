@@ -11,7 +11,7 @@ MethylBench systematically compares six widely used DNA methylation profiling te
 | Technology | Type | CpG Coverage |
 |---|---|---|
 | Illumina EPIC array | Array-based | ~850k CpGs |
-| TWIST Methylation Panel | Targeted short-read | 2–4 million CpGs |
+| Twist Human Methylome Panel (TWIST) | Targeted short-read | 2–4 million CpGs |
 | Whole-Genome Enzymatic Conversion (WGEC) | Genome-wide short-read | 28–30 million CpGs |
 | Reduced Representation Bisulfite Sequencing (RRBS) | Enrichment-based short-read | 1–4 million CpGs |
 | Oxford Nanopore Technologies (ONT) | Long-read | 28–30 million CpGs |
@@ -28,6 +28,7 @@ MethylBench/
 │
 ├── README.md
 ├── LICENSE
+├── CITATION.cff
 ├── .gitignore
 │
 ├── scripts/
@@ -44,17 +45,17 @@ MethylBench/
 │       ├── 06_visualize_toulligqc_summary.R     # ONT QC report visualization
 │       ├── 07_generate_cpg_stats.R              # cpg_stats_methylbench.tab (input for 08)
 │       ├── 07b_build_matrices.R                 # the five merged methylation matrices (input for 08–16, 18)
-│       ├── 08_qc_visualization.R                # Figure 3, Suppl. Figure 1, Suppl. Table S4
-│       ├── 09_correlation_analysis.R            # Figure 4, Suppl. Figures 2 and 3, Suppl. Table S5
-│       ├── 10_density_plots.R                   # Figure 5, Suppl. Figure 5
-│       ├── 11_pca.R                             # Figure 6, Suppl. Figure 6
-│       ├── 12_differential_methylation.R        # Figure 7, Suppl. Figure 7 (descriptive, no testing)
-│       ├── 13_DMR_DSS_analysis.R                # Figures 8, 9A/B/D, Suppl. Figures 8 and 10, Suppl. Table S7
-│       ├── 14_downsampling_sensitivity.R        # Suppl. Figure 9, Suppl. Table S8
-│       ├── 15_annotation_enrichment_background.R# Figure 9C, Suppl. Figure 11, Suppl. Tables S9/S10
-│       ├── 16_dmr_probe_density.R               # Suppl. Figure 12, Suppl. Table S11
+│       ├── 08_qc_visualization.R                # Figure 2, Suppl. Figure 1, Suppl. Table S4
+│       ├── 09_correlation_analysis.R            # Figure 3, Suppl. Figures 2 and 3, Suppl. Table S5
+│       ├── 10_density_plots.R                   # Suppl. Figures 5 and 6
+│       ├── 11_pca.R                             # Figure 4, Suppl. Figure 7
+│       ├── 12_differential_methylation.R        # Figure 5, Suppl. Figure 8 (descriptive, no testing)
+│       ├── 13_DMR_DSS_analysis.R                # Figures 6, 7A/B/D, Suppl. Figures 9 and 11, Suppl. Table S7
+│       ├── 14_downsampling_sensitivity.R        # Suppl. Figure 10, Suppl. Table S8
+│       ├── 15_annotation_enrichment_background.R# Figure 7C, Suppl. Figure 12, Suppl. Tables S9/S10
+│       ├── 16_dmr_probe_density.R               # Suppl. Figure 13, Suppl. Table S11
 │       ├── 17_imprinted_regions.R               # Suppl. Figure 4, Suppl. Table S6
-│       ├── 18_coverage_by_context.R             # Suppl. Figures 1E,F and 12E, Suppl. Tables S4B and S11F
+│       ├── 18_coverage_by_context.R             # Suppl. Figures 1E,F and 13E, Suppl. Tables S4B and S11F
 │       └── utils/
 │           └── helpers.R                        # shared functions, colours, plotting helpers
 │
@@ -290,25 +291,25 @@ export N_REPS=5
 
 mkdir -p "$OUT"/{figures,figures_unpaired,figures_unsmoothed,diff_meth,dmr_dss,dmr_dss_unpaired,dmr_dss_unsmoothed,downsampling,annotation_enrichment,dmr_density,coverage_context,imprinting}
 
-# Figure 3, Suppl. Figure 1, Suppl. Table S4 – QC and per-CpG coverage uniformity
+# Figure 2, Suppl. Figure 1, Suppl. Table S4 – QC and per-CpG coverage uniformity
 Rscript scripts/R/08_qc_visualization.R \
   --cpg_stats "$STATS/cpg_stats_methylbench.tab" \
   --qc_stats  "$STATS/qc_stats_methylbench.tab" \
   --all_path  "$DATA/ALL_without_EPIC.csv" \
   --outdir    "$OUT/figures/"
 
-# Figure 4, Suppl. Figures 2 and 3, Suppl. Table S5 – cross-platform correlation
+# Figure 3, Suppl. Figures 2 and 3, Suppl. Table S5 – cross-platform correlation
 Rscript scripts/R/09_correlation_analysis.R \
   --datadir "$DATA/" \
   --outdir  "$OUT/figures/"
 
-# Figure 5, Suppl. Figure 5 – methylation density
+# Suppl. Figures 5 and 6 – methylation density
 Rscript scripts/R/10_density_plots.R \
   --datadir   "$DATA/" \
   --outdir    "$OUT/figures/" \
   --epic_path "$DATA/ALL.csv"
 
-# Figure 6, Suppl. Figure 6 – PCA of sample–platform profiles
+# Figure 4, Suppl. Figure 7 – PCA of sample–platform profiles
 Rscript scripts/R/11_pca.R \
   --all_path   "$DATA/ALL.csv" \
   --blood_path "$DATA/Blood_without_EPIC.csv" \
@@ -316,7 +317,7 @@ Rscript scripts/R/11_pca.R \
   --giab_path  "$DATA/GIAB_without_EPIC.csv" \
   --outdir     "$OUT/figures/"
 
-# Figure 7, Suppl. Figure 7 – measurement properties on the common CpG set (no testing)
+# Figure 5, Suppl. Figure 8 – measurement properties on the common CpG set (no testing)
 Rscript scripts/R/12_differential_methylation.R \
   --all_path   "$DATA/ALL.csv" \
   --blood_path "$DATA/Blood_without_EPIC.csv" \
@@ -324,7 +325,7 @@ Rscript scripts/R/12_differential_methylation.R \
   --outdir     "$OUT/figures/" \
   --datadir    "$OUT/diff_meth/"
 
-# Figures 8, 9A/B/D, Suppl. Figures 8 and 10 – paired DSS + DMRcate (Tier 1 / Tier 2)
+# Figures 6, 7A/B/D, Suppl. Figures 9 and 11 – paired DSS + DMRcate (Tier 1 / Tier 2)
 Rscript scripts/R/13_DMR_DSS_analysis.R \
   --seq_path "$DATA/ALL_without_EPIC.csv" \
   --all_path "$DATA/ALL.csv" \
@@ -352,7 +353,7 @@ python3 scripts/python/compare_dss_runs.py \
   --run primary="$OUT/dmr_dss" --run unsmoothed="$OUT/dmr_dss_unsmoothed" \
   --run unpaired="$OUT/dmr_dss_unpaired" -o "$OUT/dss_sensitivity_summary.tsv"
 
-# Suppl. Figure 9, Suppl. Table S8 – depth-matched sensitivity analysis
+# Suppl. Figure 10, Suppl. Table S8 – depth-matched sensitivity analysis
 # (reads BSseq_Tier1.rds, Tier1_DML.rds, Tier1_DMR.rds from the paired run)
 Rscript scripts/R/14_downsampling_sensitivity.R \
   --dss_dir "$OUT/dmr_dss/" \
@@ -361,7 +362,7 @@ Rscript scripts/R/14_downsampling_sensitivity.R \
   --n_reps  "$N_REPS" \
   --cores   4
 
-# Figure 9C, Suppl. Figure 11, Suppl. Tables S9/S10 – annotation enrichment
+# Figure 7C, Suppl. Figure 12, Suppl. Tables S9/S10 – annotation enrichment
 Rscript scripts/R/15_annotation_enrichment_background.R \
   --dss_dir "$OUT/dmr_dss/" \
   --outdir  "$OUT/figures/" \
@@ -374,7 +375,7 @@ Rscript scripts/R/15_annotation_enrichment_background.R \
   --datadir "$OUT/annotation_enrichment/" \
   --level   DMR
 
-# Suppl. Figure 12, Suppl. Table S11 – probe density and DMR calling
+# Suppl. Figure 13, Suppl. Table S11 – probe density and DMR calling
 # (reads the consensus sets and DML/DMR results of the paired run)
 Rscript scripts/R/16_dmr_probe_density.R \
   --dss_dir  "$OUT/dmr_dss/" \
@@ -382,7 +383,7 @@ Rscript scripts/R/16_dmr_probe_density.R \
   --outdir   "$OUT/figures/" \
   --datadir  "$OUT/dmr_density/"
 
-# Suppl. Figures 1E,F and 12E, Suppl. Tables S4B and S11F – coverage by genomic context
+# Suppl. Figures 1E,F and 13E, Suppl. Tables S4B and S11F – coverage by genomic context
 # and DMC/DMR sensitivity (reads the Tier 1 results of the paired run)
 Rscript scripts/R/18_coverage_by_context.R \
   --all_path "$DATA/ALL_without_EPIC.csv" \
@@ -410,26 +411,40 @@ Rscript scripts/R/17_imprinted_regions.R \
 
 | Folder | Content |
 |---|---|
-| `$OUT/figures/` | all figure panels (PNG; Suppl. Figure 9 also as single PDF panels) |
-| `$OUT/diff_meth/` | `DeltaBeta_common_set.csv`, `DeltaBeta_pairwise_correlation.csv` (Figure 7A), `Variances.csv` |
+| `$OUT/figures/` | all figure panels (PNG; Suppl. Figure 10 also as single PDF panels) |
+| `$OUT/diff_meth/` | `DeltaBeta_common_set.csv`, `DeltaBeta_pairwise_correlation.csv` (Figure 5A), `Variances.csv` |
 | `$OUT/dmr_dss/` | Tier 1/2 consensus sets, BSseq objects, DML/DMC/DMR tables, Jaccard and AUC tables |
 | `$OUT/dmr_dss_unpaired/` | the same tables without the subject term (Suppl. Table S7) |
 | `$OUT/dmr_dss_unsmoothed/` | the same tables without DSS smoothing (Suppl. Table S7) |
 | `$OUT/dss_sensitivity_summary.tsv` | primary run versus sensitivity runs (`scripts/python/compare_dss_runs.py`; Suppl. Table S7) |
-| `$OUT/downsampling/` | per-replicate results, `Table_S5_downsampling_*.tsv` |
+| `$OUT/downsampling/` | per-replicate results, `TableS8_downsampling_*.tsv` (Suppl. Table S8) |
 | `$OUT/annotation_enrichment/` | `annotation_enrichment_{genecentric,cpgstructural}_{CpG,DMR}_{Tier1,Tier2}.tsv` (Suppl. Tables S9/S10, Additional file 1) |
 | `$OUT/dmr_density/` | `TableS11A`–`TableS11E_*.tsv` (Suppl. Table S11) |
-| `$OUT/coverage_context/` | `TableS6B_coverage_by_context.tsv`, `TableS11F_sensitivity_by_context.tsv`, per-sample and per-CpG tables |
-| `$OUT/imprinting/` | `TableS12A`–`TableS12E_*.tsv` (Suppl. Table S6), per-gDMR summaries |
-| `$OUT/figures/*.tsv/.tab` | `Coverage_Uniformity_CV_summary.tab` (Suppl. Table S4), `Table_S7_intermediate_correlation.tsv`, `Correlation_by_methylation_stratum.tsv` |
+| `$OUT/coverage_context/` | `TableS4B_coverage_by_context.tsv`, `TableS11F_sensitivity_by_context.tsv`, per-sample and per-CpG tables |
+| `$OUT/imprinting/` | `TableS6A`–`TableS6E_*.tsv` (Suppl. Table S6), per-gDMR summaries |
+| `$OUT/figures/*.tsv/.tab` | `Coverage_Uniformity_CV_summary.tab` (Suppl. Table S4), `TableS5_intermediate_correlation.tsv` (Suppl. Table S5), `Correlation_by_methylation_stratum.tsv` |
 
 ---
 
 ## Data Availability
 
-Processed methylation matrices are available from the corresponding author upon request.
+The sequencing and array data of the blood and fibroblast samples cannot be shared, because the informed consent and the ethics approval do not cover the sharing of individual-level data, including processed methylation values. The EPIC, WGEC, TWIST, RRBS and ONT data of the GIAB reference samples are deposited at the German Human Genome-Phenome Archive (GHGA) under accession `GHGA_ACCESSION`.
 
 The PacBio HiFi data of the GIAB reference samples are publicly available: HG001/NA12878 from the [Platinum Pedigree dataset](https://github.com/Platinum-Pedigree-Consortium/Platinum-Pedigree-Datasets) and HG002/NA24385 from the [PacBio website](https://www.pacb.com/connect/datasets/) (SPRQ-Nx dataset).
+
+EPIC β-values were preprocessed and normalized with RnBeads (v2.12.2; Greedycut filtering, `watermelon dasen` normalization) as described in the Methods of the manuscript; this step is not part of the repository, and the scripts start from the normalized β-value matrices.
+
+---
+
+## Citation
+
+If you use this code, please cite the article and the archived software version:
+
+> Laufer L, Gasparoni G, Hentrich T, *et al.* MethylBench: a comprehensive benchmark of DNA methylation profiling methods across diverse sequencing platforms. *Epigenetics & Chromatin* (in revision).
+
+> MethylBench analysis code, version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+
+Citation metadata are provided in [`CITATION.cff`](CITATION.cff).
 
 ---
 

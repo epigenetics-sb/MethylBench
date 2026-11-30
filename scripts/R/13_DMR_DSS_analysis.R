@@ -6,7 +6,7 @@
 # sets, tests Blood vs. Fibroblast per platform with a paired Beta-Binomial
 # model (DSS; EPIC: paired limma on M-values), calls DMRs with DMRcate and
 # summarizes cross-platform concordance.
-# Figures 8, 9A/B/D; Suppl. Figures 8 and 10; with --unpaired or
+# Figures 6, 7A/B/D; Suppl. Figures 9 and 11; with --unpaired or
 # --no_smoothing: Suppl. Table S7 (sensitivity runs, tables only).
 # Primary analysis: DSS with moving-average smoothing over 500 bp.
 # --no_smoothing fits DSS without smoothing, so that DMRcate receives
@@ -87,6 +87,12 @@ option_list <- list(
     help    = "Delta-beta threshold for significant DMCs [default: 0.1]",
     metavar = "FLOAT"
   ),
+  make_option("--smoothing_span",
+    type    = "integer",
+    default = 500,
+    help    = "DSS moving-average smoothing span, bp [default: 500]",
+    metavar = "INT"
+  ),
   make_option("--lambda",
     type    = "double",
     default = 1000,
@@ -106,20 +112,20 @@ option_list <- list(
     metavar = "INT"
   ),
   make_option("--genome",
-              type    = "character",
-              default = "hg38",
-              help    = "Genome build [default: hg38]",
-              metavar = "STRING"
+    type    = "character",
+    default = "hg38",
+    help    = "Genome build [default: hg38]",
+    metavar = "STRING"
   ),
   make_option("--unpaired",
-              action  = "store_true",
-              default = FALSE,
-              help    = "Sensitivity run: omit the subject term (design ~ group). Only DML/DMC/DMR tables are written; figures are skipped."
+    action  = "store_true",
+    default = FALSE,
+    help    = "Sensitivity run: omit the subject term (design ~ group). Only DML/DMC/DMR tables are written; figures are skipped."
   ),
   make_option("--no_smoothing",
-              action  = "store_true",
-              default = FALSE,
-              help    = "Sensitivity run: DSS without smoothing (DMRcate then receives unsmoothed statistics). Only DML/DMC/DMR tables are written; figures are skipped."
+    action  = "store_true",
+    default = FALSE,
+    help    = "Sensitivity run: DSS without smoothing (DMRcate then receives unsmoothed statistics). Only DML/DMC/DMR tables are written; figures are skipped."
   )
 )
 
@@ -271,7 +277,7 @@ compute_delta_beta_bsseq <- function(bs_combined, blood_samples, fibro_samples) 
 }
 
 # Paired Beta-Binomial test (design ~ subject + group, moving-average smoothing
-# over 500 bp). --unpaired drops the subject term, --no_smoothing the smoothing.
+# over --smoothing_span bp). --unpaired drops the subject term, --no_smoothing the smoothing.
 run_dss_tissue_paired <- function(bs_blood, bs_fibro) {
   blood_samples <- sampleNames(bs_blood)
   fibro_samples <- sampleNames(bs_fibro)
@@ -289,7 +295,7 @@ run_dss_tissue_paired <- function(bs_blood, bs_fibro) {
 
   model_formula <- if (opt$unpaired) ~ group else ~ subject + group
   fit <- DMLfit.multiFactor(bs_combined, design = design, formula = model_formula,
-                            smoothing = !opt$no_smoothing, smoothing.span = 500)
+                            smoothing = !opt$no_smoothing, smoothing.span = opt$smoothing_span)
   test <- DMLtest.multiFactor(fit, coef = "groupBlood")
 
   delta_beta <- compute_delta_beta_bsseq(bs_combined, blood_samples, fibro_samples)
@@ -578,9 +584,9 @@ if (opt$unpaired || opt$no_smoothing) {
   quit(save = "no", status = 0)
 }
 
-# ---- 6. Figure 8 -- CpG-level (DMC) concordance -----------------------------
+# ---- 6. Figure 6 -- CpG-level (DMC) concordance -----------------------------
 
-cat("[6/8] Generating Figure 8 (CpG-level DMC concordance)...\n")
+cat("[6/8] Generating Figure 6 (CpG-level DMC concordance)...\n")
 
 make_cpg_ids <- function(dmc_list) lapply(dmc_list, function(df) paste0(df$chr, ":", df$pos))
 
@@ -831,9 +837,9 @@ plot_coverage_distribution <- function(combined_consensus, method_col, min_cov =
 
 plot_coverage_distribution(combined_tier1, METHOD_COLORS)
 
-# ---- 7. Figure 9 -- Region-level (DMR) concordance --------------------------
+# ---- 7. Figure 7 -- Region-level (DMR) concordance --------------------------
 
-cat("[7/8] Generating Figure 9 (DMR-level concordance)...\n")
+cat("[7/8] Generating Figure 7 (DMR-level concordance)...\n")
 
 make_dmr_summary <- function(dmr_list, tier_label) {
   bind_rows(lapply(names(dmr_list), function(method) {
@@ -915,9 +921,9 @@ write_jaccard(jaccard_dmr_t2, file.path(opt$datadir, "DMRcate_DMR_Jaccard_Tier2.
 plot_jaccard_heatmap(jaccard_dmr_t1, "Tier1", METHOD_COLORS, "DMR")
 plot_jaccard_heatmap(jaccard_dmr_t2, "Tier2", METHOD_COLORS_EPIC, "DMR")
 
-# ---- 8. Supplementary Figure 8B-E -- threshold-free rank recovery (ROC/AUC) --
+# ---- 8. Supplementary Figure 9B-E -- threshold-free rank recovery (ROC/AUC) --
 
-cat("[8/8] Generating Supplementary Figure 8B-E (rank-recovery ROC/AUC)...\n")
+cat("[8/8] Generating Supplementary Figure 9B-E (rank-recovery ROC/AUC)...\n")
 
 # Fast exact ROC/AUC from one sort (O(n log n)).
 fast_roc <- function(labels, score, grid = seq(0, 1, by = 0.001)) {

@@ -4,7 +4,7 @@
 # =============================================================================
 # Ridge plots of per-CpG methylation per sample and platform, unfiltered and
 # after coverage filtering; optionally including EPIC (--epic_path).
-# Figure 5; Suppl. Figure 5.
+# Suppl. Figures 5 (representative samples) and 6 (all samples, with EPIC).
 #
 # Usage:
 #   Rscript scripts/R/10_density_plots.R --datadir <matrices>/ \

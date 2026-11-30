@@ -115,7 +115,7 @@ for f in "${required_inputs[@]}"; do
 done
 [[ $missing -eq 0 ]] || { echo "See README, section 'Input data', for the expected files." >&2; exit 1; }
 
-# ---- Figure 3, Suppl. Figure 1, Suppl. Table S4 - QC and coverage uniformity -
+# ---- Figure 2, Suppl. Figure 1, Suppl. Table S4 - QC and coverage uniformity -
 run_step qc \
   Rscript scripts/R/08_qc_visualization.R \
     --cpg_stats "$STATS/cpg_stats_methylbench.tab" \
@@ -123,20 +123,20 @@ run_step qc \
     --all_path  "$DATA/ALL_without_EPIC.csv" \
     --outdir    "$OUT/figures/"
 
-# ---- Figure 4, Suppl. Figures 2 and 3, Suppl. Table S5 - correlation --------
+# ---- Figure 3, Suppl. Figures 2 and 3, Suppl. Table S5 - correlation --------
 run_step correlation \
   Rscript scripts/R/09_correlation_analysis.R \
     --datadir "$DATA/" \
     --outdir  "$OUT/figures/"
 
-# ---- Figure 5, Suppl. Figure 5 - methylation density ------------------------
+# ---- Suppl. Figures 5 and 6 - methylation density ---------------------------
 run_step density \
   Rscript scripts/R/10_density_plots.R \
     --datadir   "$DATA/" \
     --outdir    "$OUT/figures/" \
     --epic_path "$DATA/ALL.csv"
 
-# ---- Figure 6, Suppl. Figure 6 - PCA ----------------------------------------
+# ---- Figure 4, Suppl. Figure 7 - PCA ----------------------------------------
 run_step pca \
   Rscript scripts/R/11_pca.R \
     --all_path   "$DATA/ALL.csv" \
@@ -145,7 +145,7 @@ run_step pca \
     --giab_path  "$DATA/GIAB_without_EPIC.csv" \
     --outdir     "$OUT/figures/"
 
-# ---- Figure 7, Suppl. Figure 7 - measurement properties (no testing) -------
+# ---- Figure 5, Suppl. Figure 8 - measurement properties (no testing) -------
 run_step common_set \
   Rscript scripts/R/12_differential_methylation.R \
     --all_path   "$DATA/ALL.csv" \
@@ -154,7 +154,7 @@ run_step common_set \
     --outdir     "$OUT/figures/" \
     --datadir    "$OUT/diff_meth/"
 
-# ---- Figures 8, 9A/B/D, Suppl. Figures 8 and 10 - paired DSS / DMRcate ------
+# ---- Figures 6, 7A/B/D, Suppl. Figures 9 and 11 - paired DSS / DMRcate ------
 run_step dss \
   Rscript scripts/R/13_DMR_DSS_analysis.R \
     --seq_path "$DATA/ALL_without_EPIC.csv" \
@@ -185,7 +185,7 @@ run_step sensitivity_summary \
     --run primary="$OUT/dmr_dss" --run unsmoothed="$OUT/dmr_dss_unsmoothed" \
     --run unpaired="$OUT/dmr_dss_unpaired" -o "$OUT/dss_sensitivity_summary.tsv"
 
-# ---- Suppl. Figure 9, Suppl. Table S8 - depth-matched sensitivity -----------
+# ---- Suppl. Figure 10, Suppl. Table S8 - depth-matched sensitivity ----------
 # needs BSseq_Tier1.rds, Tier1_DML.rds and Tier1_DMR.rds from step 'dss'
 run_step downsampling \
   Rscript scripts/R/14_downsampling_sensitivity.R \
@@ -195,7 +195,7 @@ run_step downsampling \
     --n_reps  "$N_REPS" \
     --cores   "$CORES"
 
-# ---- Figure 9C, Suppl. Figure 11, Suppl. Tables S9/S10 - annotation ---------
+# ---- Figure 7C, Suppl. Figure 12, Suppl. Tables S9/S10 - annotation ---------
 # needs Tier{1,2}_consensus_CpGs.tsv and the DML/DMR tables from step 'dss'
 run_step annotation_CpG \
   Rscript scripts/R/15_annotation_enrichment_background.R \
@@ -211,7 +211,7 @@ run_step annotation_DMR \
     --datadir "$OUT/annotation_enrichment/" \
     --level   DMR
 
-# ---- Suppl. Figure 12, Suppl. Table S11 - probe density and DMR calling ----
+# ---- Suppl. Figure 13, Suppl. Table S11 - probe density and DMR calling ----
 # needs the Tier 1/Tier 2 consensus sets and DML/DMR results from step 'dss'
 run_step dmr_probe_density \
   Rscript scripts/R/16_dmr_probe_density.R \
@@ -220,7 +220,7 @@ run_step dmr_probe_density \
     --outdir   "$OUT/figures/" \
     --datadir  "$OUT/dmr_density/"
 
-# ---- Suppl. Figures 1E,F and 12E, Suppl. Tables S4B and S11F ----------------
+# ---- Suppl. Figures 1E,F and 13E, Suppl. Tables S4B and S11F ----------------
 # coverage by genomic context and DMC/DMR sensitivity (needs step 'dss')
 run_step coverage_context \
   Rscript scripts/R/18_coverage_by_context.R \

@@ -6,6 +6,7 @@ Usage: python3 scripts/python/05_parse_toulligqc.py -i report_paths.txt -o toull
 """
 import argparse
 import csv
+import sys
 from pathlib import Path
 
 FIELD_MAP = {
@@ -24,6 +25,7 @@ FIELD_MAP = {
 }
 
 def parse_toulligqc_file(path):
+    """Read a ToulligQC .data report (key=value lines) into a dict; numeric values are converted."""
     data = {}
     with open(path) as f:
         for line in f:
@@ -50,8 +52,7 @@ def main():
 
     input_file = Path(args.input)
     if not input_file.is_file():
-        print(f"Input file {args.input} not found")
-        return
+        sys.exit(f"ERROR: input file {args.input} not found")
 
     with open(input_file) as f:
         paths = [line.strip() for line in f if line.strip()]
@@ -60,7 +61,7 @@ def main():
     for p in paths:
         file_path = Path(p)
         if not file_path.is_file():
-            print(f"Warning: file {p} not found, skipping")
+            print(f"WARNING: file {p} not found, skipping", file=sys.stderr)
             continue
         info = parse_toulligqc_file(file_path)
         row = {}

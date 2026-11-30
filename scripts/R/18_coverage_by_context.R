@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # =============================================================================
 # MethylBench - coverage by genomic context and its relation to DMC/DMR
-# sensitivity (Reviewer 2, MC 7)
+# sensitivity
 # =============================================================================
 # Part A (genome-wide, all samples): per-CpG coverage of every platform and
 #   sample, stratified by CpG-structural category (CpG island > shore > shelf >
@@ -21,7 +21,7 @@
 #   differences between categories (e.g. few tissue differences in CpG
 #   islands), so that differences in recall between categories reflect
 #   platform-specific sensitivity.
-# Suppl. Figures 1E,F and 12E; Suppl. Tables S4B and S11F.
+# Suppl. Figures 1E,F and 13E; Suppl. Tables S4B and S11F.
 #
 # Usage:
 #   Rscript scripts/R/18_coverage_by_context.R \
@@ -173,7 +173,7 @@ tabA <- merge(tabA, ref_share, by = c("Stratification", "category"))
 tabA[, category := factor(category, levels = unname(cat_levels))]
 tabA[, Platform := factor(Platform, levels = PLATFORMS)]
 setorder(tabA, Stratification, category, Tissue, Platform)
-fwrite(tabA, file.path(opt$datadir, "TableS6B_coverage_by_context.tsv"), sep = "\t")
+fwrite(tabA, file.path(opt$datadir, "TableS4B_coverage_by_context.tsv"), sep = "\t")
 
 # ---- 4. Part B: sensitivity by genomic context on Tier 1 ---------------------
 if (!is.null(opt$dss_dir)) {
@@ -230,7 +230,7 @@ if (!is.null(opt$dss_dir)) {
 } # end of computation
 
 # ---- Figures (also with --plot_only) -----------------------------------------
-fA <- file.path(opt$datadir, "TableS6B_coverage_by_context.tsv")
+fA <- file.path(opt$datadir, "TableS4B_coverage_by_context.tsv")
 fB <- file.path(opt$datadir, "TableS11F_sensitivity_by_context.tsv")
 fac <- function(d, plats) d[, `:=`(category = factor(category, levels = unname(cat_levels)),
                                    Platform = factor(Platform, levels = plats))]

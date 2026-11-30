@@ -1,0 +1,98 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and the archived software version."
+type: software
+title: "MethylBench: analysis code for a benchmark of DNA methylation profiling technologies"
+version: 1.0.0
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/epigenetics-sb/MethylBench"
+abstract: >-
+  Reproducible analysis code for a systematic benchmark of DNA methylation
+  profiling technologies (Illumina EPIC array, whole-genome enzymatic
+  conversion, TWIST targeted enrichment, RRBS, Oxford Nanopore and PacBio) on
+  matched blood and fibroblast samples and Genome in a Bottle reference
+  samples: quality control, cross-platform correlation, principal component
+  analysis, count-based differential methylation (DSS, limma on M-values),
+  DMR calling (DMRcate), depth-matched sensitivity analysis, annotation
+  enrichment, imprinted germline DMRs and coverage by genomic context.
+keywords:
+  - DNA methylation
+  - benchmarking
+  - differential methylation
+  - Oxford Nanopore
+  - PacBio
+  - enzymatic methyl-seq
+  - RRBS
+  - Illumina EPIC
+authors:
+  - family-names: Laufer
+    given-names: Lukas
+    affiliation: "Department of Genetics, Saarland University, Saarbrücken, Germany"
+  - family-names: Gasparoni
+    given-names: Gilles
+    affiliation: "Department of Genetics, Saarland University, Saarbrücken, Germany"
+  - family-names: Hentrich
+    given-names: Thomas
+    affiliation: "Department of Genetics, Saarland University, Saarbrücken, Germany"
+  - family-names: Sofan
+    given-names: Linda
+    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+  - family-names: Admard
+    given-names: Jakob
+    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+  - family-names: Buena-Atienza
+    given-names: Elena
+    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+  - family-names: Pogoda
+    given-names: Michaela
+    affiliation: "NGS Competence Center Tübingen, Tübingen, Germany"
+  - family-names: Ossowski
+    given-names: Stephan
+    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+  - family-names: Casadei
+    given-names: Nicolas
+    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+  - family-names: Rieß
+    given-names: Olaf
+    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+  - family-names: Haack
+    given-names: Tobias
+    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+  - family-names: Buchert
+    given-names: Rebecca
+    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+  - family-names: Schulze-Hentrich
+    given-names: Julia
+    affiliation: "Department of Genetics, Saarland University, Saarbrücken, Germany"
+preferred-citation:
+  type: article
+  title: "MethylBench: A comprehensive benchmark of DNA methylation profiling methods across diverse sequencing platforms"
+  journal: "Epigenetics & Chromatin"
+  status: submitted
+  authors:
+    - family-names: Laufer
+      given-names: Lukas
+    - family-names: Gasparoni
+      given-names: Gilles
+    - family-names: Hentrich
+      given-names: Thomas
+    - family-names: Sofan
+      given-names: Linda
+    - family-names: Admard
+      given-names: Jakob
+    - family-names: Buena-Atienza
+      given-names: Elena
+    - family-names: Pogoda
+      given-names: Michaela
+    - family-names: Ossowski
+      given-names: Stephan
+    - family-names: Casadei
+      given-names: Nicolas
+    - family-names: Rieß
+      given-names: Olaf
+    - family-names: Haack
+      given-names: Tobias
+    - family-names: Buchert
+      given-names: Rebecca
+    - family-names: Schulze-Hentrich
+      given-names: Julia
