@@ -13,7 +13,7 @@
 # Input files: --calls_sheet (columns Sample, Method, File; as for
 # 07b_build_matrices.R) or, under --datadir, <METHOD>/<sample><suffix>:
 #   ONT/<sample>_modkit_pileup.bed
-#   RRBS/<sample>.tab (lab-specific table) or <sample>.bismark.cov.gz
+#   RRBS/<sample>.tab (methylation table, 04b_rrbs_cov_to_tab.sh) or <sample>.bismark.cov.gz
 #   WGEC/, TWIST/<sample>.bismark.cov.gz
 #   PacBio/<sample>.GRCh38.pbmm2.combined.bed   (GIAB only)
 # All files are read with readPlatformCalls() (utils/helpers.R), as in 07b and
@@ -71,7 +71,7 @@ option_list <- list(
   make_option("--rrbs_suffix",
               type    = "character",
               default = ".tab",
-              help    = "RRBS file suffix (lab-specific .tab format) [default: .tab]"
+              help    = "RRBS file suffix (methylation table of 04b_rrbs_cov_to_tab.sh) [default: .tab]"
   ),
   make_option("--pacbio_suffix",
     type    = "character",

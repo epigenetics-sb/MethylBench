@@ -516,7 +516,12 @@ epic_fibro_cols <- grep("^EPIC_Fibro[0-9]+$", colnames(combined_tier2), value = 
 
 epic_beta <- as.matrix(combined_tier2[, c(epic_blood_cols, epic_fibro_cols), with = FALSE])
 rownames(epic_beta) <- combined_tier2$cpg_id
+# Only CpGs with beta-values in all ten EPIC samples are tested, so that every
+# tested CpG contributes all five blood-fibroblast pairs (84,299 of the 84,306
+# Tier 2 CpGs). The excluded CpGs are counted as not significant for EPIC.
 epic_beta <- epic_beta[complete.cases(epic_beta), , drop = FALSE]
+cat(sprintf("EPIC: %d of %d Tier 2 CpGs with complete beta-values are tested\n",
+            nrow(epic_beta), nrow(combined_tier2)))
 
 # M-values; beta bounded to [0.001, 0.999] to avoid infinite values.
 beta_to_m <- function(beta, offset = 0.001) {

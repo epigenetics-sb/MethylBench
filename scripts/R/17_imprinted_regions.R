@@ -37,7 +37,7 @@
 #           Bismark coverage [.bismark.cov.gz]; per-strand (.cov, end == start)
 #           or coverage2cytosine --merge_CpG output is detected automatically
 #   RRBS (blood/fibroblast)
-#           lab-specific space-separated table: chr pos coverage n_unmeth fraction,
+#           space-separated table of 04b_rrbs_cov_to_tab.sh: chr pos coverage n_unmeth fraction,
 #           1-based, per strand [.methylation.tab]; used whenever present,
 #           otherwise the Bismark file of the sample is read
 #   PacBio  pb-CpG-tools combined BED, 0-based [.combined.bed]

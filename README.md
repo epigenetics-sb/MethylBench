@@ -37,6 +37,7 @@ MethylBench/
 │   │   ├── 02_toulligqc.sh                      # ToulligQC: QC of ONT data, intermediary report files
 │   │   ├── 03_pbcpgtools.sh                     # pb-CpG-tools: extract methylation calls from PacBio alignments
 │   │   ├── 04_methylseq.sh                      # nf-core/methylseq: short-read processing (RRBS, WGEC, TWIST)
+│   │   ├── 04b_rrbs_cov_to_tab.sh               # RRBS: Bismark coverage files to methylation tables (input for 07b)
 │   │   └── run_methylbench.sh                   # runs the complete R analysis (scripts 07–18) in one go
 │   ├── python/
 │   │   ├── 05_parse_toulligqc.py                # summarize ToulligQC .data files into one QC table
@@ -105,7 +106,7 @@ Nextflow and Singularity/Apptainer, needed only for `04_methylseq.sh`, are not p
 
 ## Preprocessing (raw data → per-CpG methylation calls)
 
-The bash scripts (01–04) and `06_visualize_toulligqc_summary.R` take positional arguments, which are documented in the header of each script. `05_parse_toulligqc.py` and `07_generate_cpg_stats.R` support `--help`.
+The bash scripts (01–04b) and `06_visualize_toulligqc_summary.R` take positional arguments, which are documented in the header of each script. `05_parse_toulligqc.py` and `07_generate_cpg_stats.R` support `--help`.
 
 ```bash
 conda activate methylbench-ont
@@ -119,6 +120,7 @@ conda deactivate
 
 conda activate methylbench
 bash scripts/bash/04_methylseq.sh      <arguments, see script header>
+bash scripts/bash/04b_rrbs_cov_to_tab.sh <arguments, see script header>
 python3 scripts/python/05_parse_toulligqc.py --help
 Rscript scripts/R/06_visualize_toulligqc_summary.R <arguments, see script header>
 Rscript scripts/R/07_generate_cpg_stats.R --help
@@ -221,7 +223,7 @@ Script 17 evaluates each platform on its own CpGs and therefore reads the per-pl
 | Imprinted gDMRs | `GDMR_BED` / `--gdmr_bed` | BED, hg38, 0-based; columns `chr`, `start`, `end`, `name`; default in `run_methylbench.sh`: `data/imprinted_gDMRs_hg38.bed` (see below) |
 | EPIC (optional) | `EPIC_TSV` / `--epic_path` | comma-separated list of EPIC β-matrices (tab or comma) with a `coord` column (`chr:pos`) or `chr` and `start` columns, 0-based positions as in the merged matrices (`--epic_one_based` for 1-based files), and one column `EPIC_<Sample>` per sample; the same files as for `07b_build_matrices.R` can be used |
 
-Per-platform call formats and the default suffixes for `--calls_dir` (changeable via `--ont_suffix`, `--bismark_suffix`, `--rrbs_suffix`, `--pacbio_suffix`); with `--calls_sheet`, RRBS files ending in the RRBS suffix are read as the lab-specific table:
+Per-platform call formats and the default suffixes for `--calls_dir` (changeable via `--ont_suffix`, `--bismark_suffix`, `--rrbs_suffix`, `--pacbio_suffix`); with `--calls_sheet`, RRBS files ending in the RRBS suffix are read as the methylation table written by `04b_rrbs_cov_to_tab.sh`:
 
 | Platform | File | Format |
 |---|---|---|
@@ -428,7 +430,7 @@ Rscript scripts/R/17_imprinted_regions.R \
 
 ## Data Availability
 
-The sequencing and array data of the blood and fibroblast samples cannot be shared, because the informed consent and the ethics approval do not cover the sharing of individual-level data, including processed methylation values. The EPIC, WGEC, TWIST, RRBS and ONT data of the GIAB reference samples are deposited at the German Human Genome-Phenome Archive (GHGA) under accession `GHGA_ACCESSION`.
+The sequencing and array data of the blood and fibroblast samples cannot be shared, because the informed consent and the ethics approval do not cover the sharing of individual-level data, including processed methylation values. The EPIC, WGEC, TWIST, RRBS and ONT data of the GIAB reference samples are deposited at the German Human Genome-Phenome Archive (GHGA); the accession will be given here and in the article upon publication.
 
 The PacBio HiFi data of the GIAB reference samples are publicly available: HG001/NA12878 from the [Platinum Pedigree dataset](https://github.com/Platinum-Pedigree-Consortium/Platinum-Pedigree-Datasets) and HG002/NA24385 from the [PacBio website](https://www.pacb.com/connect/datasets/) (SPRQ-Nx dataset).
 

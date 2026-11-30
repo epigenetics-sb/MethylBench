@@ -46,7 +46,7 @@
 #   --calls_sheet comma- or tab-separated table with columns Sample, Method,
 #                 File (one row per sample and platform; METHOD in ONT, WGEC,
 #                 TWIST, RRBS, PacBio). RRBS files ending in --rrbs_suffix are
-#                 read as the lab-specific table, all others as Bismark files.
+#                 read as the RRBS methylation table (04b), all others as Bismark files.
 # --epic_path: EPIC beta matrices (tab or comma) with a 'coord' column (chr:pos)
 #   or 'chr' and 'start' columns and one column per sample named EPIC_<Sample>
 #   (normalized beta-values, e.g. from RnBeads); probes at the same position

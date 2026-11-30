@@ -460,14 +460,15 @@ CALL_SUFFIXES <- list(ONT = "_modkit_pileup.bed", BISMARK = ".bismark.cov.gz",
 #   ONT     modkit pileup bedMethyl (--cpg --combine-strands), 0-based, 5mC (code m) only
 #   WGEC, TWIST
 #           Bismark coverage, per-strand or coverage2cytosine --merge_CpG (readBismarkAuto)
-#   RRBS    lab-specific table (chr pos coverage n_unmeth fraction; 1-based, per
-#           strand; strands merged) if present, otherwise the Bismark file
+#   RRBS    methylation table written by 04b_rrbs_cov_to_tab.sh (chr pos coverage
+#           n_unmeth fraction; 1-based, per strand; strands merged) if present,
+#           otherwise the Bismark file
 #   PacBio  pb-CpG-tools combined BED, 0-based (strands combined by the tool);
 #           rows of type "Total"; beta = mod_score / 100 (pacbio_value =
 #           "mod_score", as for the matrices of the manuscript) or
 #           discretized_mod_score / 100 ("discretized")
 # With `file`, that file is read instead of <calls_dir>/<platform>/<sample><suffix>;
-# an RRBS file ending in suffixes$RRBS is read as the lab-specific table.
+# an RRBS file ending in suffixes$RRBS is read as the 04b methylation table.
 readPlatformCalls <- function(calls_dir, platform, sample, suffixes = CALL_SUFFIXES,
                               file = NULL, pacbio_value = c("mod_score", "discretized")) {
   pacbio_value <- match.arg(pacbio_value)
