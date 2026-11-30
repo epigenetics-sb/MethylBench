@@ -26,44 +26,55 @@ keywords:
   - Illumina EPIC
 authors:
   - family-names: Laufer
-    given-names: Lukas
+    given-names: "Lukas"
     affiliation: "Department of Genetics, Saarland University, Saarbrücken, Germany"
+    orcid: "https://orcid.org/0009-0008-0197-1948"
   - family-names: Gasparoni
-    given-names: Gilles
+    given-names: "Gilles"
     affiliation: "Department of Genetics, Saarland University, Saarbrücken, Germany"
+    orcid: "https://orcid.org/0000-0002-6423-4637"
   - family-names: Hentrich
-    given-names: Thomas
+    given-names: "Thomas"
     affiliation: "Department of Genetics, Saarland University, Saarbrücken, Germany"
+    orcid: "https://orcid.org/0000-0002-1488-9096"
   - family-names: Sofan
-    given-names: Linda
+    given-names: "Linda"
     affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
   - family-names: Admard
-    given-names: Jakob
-    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+    given-names: "Jakob"
+    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany; NGS Competence Center Tübingen, Tübingen, Germany"
+    orcid: "https://orcid.org/0000-0003-0466-582X"
   - family-names: Buena-Atienza
-    given-names: Elena
-    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+    given-names: "Elena"
+    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany; NGS Competence Center Tübingen, Tübingen, Germany"
+    orcid: "https://orcid.org/0000-0002-9890-1960"
   - family-names: Pogoda
-    given-names: Michaela
+    given-names: "Michaela"
     affiliation: "NGS Competence Center Tübingen, Tübingen, Germany"
   - family-names: Ossowski
-    given-names: Stephan
+    given-names: "Stephan"
     affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+    orcid: "https://orcid.org/0000-0002-7416-9568"
   - family-names: Casadei
-    given-names: Nicolas
-    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+    given-names: "Nicolas"
+    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany; NGS Competence Center Tübingen, Tübingen, Germany"
+    orcid: "https://orcid.org/0000-0003-2209-0580"
   - family-names: Rieß
-    given-names: Olaf
-    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+    given-names: "Olaf"
+    affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany; NGS Competence Center Tübingen, Tübingen, Germany"
+    orcid: "https://orcid.org/0000-0002-7011-1369"
   - family-names: Haack
-    given-names: Tobias
+    given-names: "Tobias B."
     affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+    orcid: "https://orcid.org/0000-0001-6033-4836"
   - family-names: Buchert
-    given-names: Rebecca
+    given-names: "Rebecca"
     affiliation: "Institute of Medical Genetics and Applied Genomics, University of Tübingen, Tübingen, Germany"
+    orcid: "https://orcid.org/0000-0001-7576-3326"
   - family-names: Schulze-Hentrich
-    given-names: Julia
+    given-names: "Julia"
     affiliation: "Department of Genetics, Saarland University, Saarbrücken, Germany"
+    orcid: "https://orcid.org/0000-0002-9242-2096"
 preferred-citation:
   type: article
   title: "MethylBench: A comprehensive benchmark of DNA methylation profiling methods across diverse sequencing platforms"
@@ -71,28 +82,39 @@ preferred-citation:
   status: submitted
   authors:
     - family-names: Laufer
-      given-names: Lukas
+      given-names: "Lukas"
+      orcid: "https://orcid.org/0009-0008-0197-1948"
     - family-names: Gasparoni
-      given-names: Gilles
+      given-names: "Gilles"
+      orcid: "https://orcid.org/0000-0002-6423-4637"
     - family-names: Hentrich
-      given-names: Thomas
+      given-names: "Thomas"
+      orcid: "https://orcid.org/0000-0002-1488-9096"
     - family-names: Sofan
-      given-names: Linda
+      given-names: "Linda"
     - family-names: Admard
-      given-names: Jakob
+      given-names: "Jakob"
+      orcid: "https://orcid.org/0000-0003-0466-582X"
     - family-names: Buena-Atienza
-      given-names: Elena
+      given-names: "Elena"
+      orcid: "https://orcid.org/0000-0002-9890-1960"
     - family-names: Pogoda
-      given-names: Michaela
+      given-names: "Michaela"
     - family-names: Ossowski
-      given-names: Stephan
+      given-names: "Stephan"
+      orcid: "https://orcid.org/0000-0002-7416-9568"
     - family-names: Casadei
-      given-names: Nicolas
+      given-names: "Nicolas"
+      orcid: "https://orcid.org/0000-0003-2209-0580"
     - family-names: Rieß
-      given-names: Olaf
+      given-names: "Olaf"
+      orcid: "https://orcid.org/0000-0002-7011-1369"
     - family-names: Haack
-      given-names: Tobias
+      given-names: "Tobias B."
+      orcid: "https://orcid.org/0000-0001-6033-4836"
     - family-names: Buchert
-      given-names: Rebecca
+      given-names: "Rebecca"
+      orcid: "https://orcid.org/0000-0001-7576-3326"
     - family-names: Schulze-Hentrich
-      given-names: Julia
+      given-names: "Julia"
+      orcid: "https://orcid.org/0000-0002-9242-2096"
